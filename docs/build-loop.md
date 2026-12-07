@@ -230,9 +230,10 @@ line**, a strict bash script with its trace in a log, because of how Herd treats
 
 - `after_create` fails first if Herd did not give the worktree its own database. When Herd
   cannot create one it quietly shares main's, and a worktree seeding or testing against main's
-  database destroys work. It then writes `.env.testing` for `<worktree db>_test`, creates it
-  with `migrate --env=testing`, seeds a fresh database, inherits the TIA baseline and leaves
-  the marker.
+  database destroys work. It then writes `.env.testing` for `<worktree db>_test` (a worktree
+  database over 50 characters is first cut to 39 plus a checksum, so every `--parallel` copy
+  fits Postgres's 63-character names), creates it with `migrate --env=testing`, seeds a fresh
+  database, inherits the TIA baseline and leaves the marker.
 - `before_delete` publishes the TIA baseline and drops the `_test` database and its
   `--parallel` copies. Herd drops the app database itself.
 

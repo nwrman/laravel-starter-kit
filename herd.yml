@@ -7,6 +7,13 @@
 # printed note. after_create refuses that first: a worktree that seeds or tests against main's
 # database destroys work. Then it writes .env.testing for <worktree db>_test and creates it.
 #
+# Postgres cuts a name past 63 characters without an error, and Pest --parallel names each
+# shard <test db>_test_<n>. Herd builds the worktree database from the project and the branch,
+# so a descriptive branch name turned every shard into the same database and the shards
+# migrated it at once (#46). So a worktree database over 50 characters is cut to its first 39
+# plus _ and a 10-digit checksum of the whole name before _test goes on: 50 + _test + _test_99
+# is 63, and two branches that share a long prefix still get different databases.
+#
 # Herd runs a hook line by line and carries on after a failing one without a word, so each hook is
 # ONE line: a strict bash script whose trace goes to a log. after_create's last command leaves the
 # marker the factory checks before the ticket's session starts.
@@ -22,7 +29,9 @@ workspaces:
       composer install --no-interaction --quiet;
       bun install --silent;
       php artisan storage:link --quiet || true;
-      sed "s|^DB_DATABASE=.*|DB_DATABASE=${HERD_WORKSPACE_DATABASE}_test|" .env.testing.example > .env.testing;
+      test_db="$HERD_WORKSPACE_DATABASE";
+      if [ "${#test_db}" -gt 50 ]; then test_db="$(printf %s "$test_db" | cut -c1-39)_$(printf %010d "$(printf %s "$test_db" | cksum | cut -d" " -f1)")"; fi;
+      sed "s|^DB_DATABASE=.*|DB_DATABASE=${test_db}_test|" .env.testing.example > .env.testing;
       php artisan migrate --env=testing --force;
       if [ "$HERD_WORKSPACE_DATABASE_MODE" = empty ]; then php artisan db:seed --force; fi;
       php artisan toolkit:tia inherit;
