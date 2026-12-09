@@ -27,7 +27,7 @@ Every page is one of three kinds, and its kind decides how its data loads and ho
 | **Record or filled form**: a detail page, an edit page, settings | sent eagerly | `prefetch` only, **never** instant |
 | **Empty form**: a create page | none | instant visit and `prefetch` |
 
-Navigation items carry the page they open in `resources/js/config/navigation.ts` (`instant`, amended below), and the nav components pass it to the link. `resources/js/config/navigation.test.ts` renders the page each instant item names with the shared props only, and fails if it throws.
+Navigation items carry `component` in `resources/js/config/navigation.ts`, and the nav components pass it to `<Link>`. `resources/js/config/navigation.test.ts` renders the page each instant item names with the shared props only, and fails if it throws.
 
 The `ErrorBoundary` resets when a visit finishes, not only when the URL changes. Otherwise a page that throws on the intermediate render keeps its error screen after the real props arrive at the same URL.
 
@@ -45,4 +45,4 @@ The top progress bar keeps Inertia's defaults. It appears only after its delay, 
 
 ## Amendment: every link is an AppLink (2026-12-09)
 
-Links go through `AppLink` (`resources/js/components/app-link.tsx`), never Inertia's `Link`, and the lint gate rejects a direct import. `AppLink` prefetches by default, on hover, or on mount on a screen with no hover. It requires `instant` on every GET link: the target's page component for a panel page or an empty form, or `false` for a record or a filled form. A link that sends something takes no `instant` and never prefetches. Nav items, breadcrumbs, `PagePrimaryAction` and `PageHeader`'s back link carry the same `instant`, in place of the `component` field this record first described. The record-link half of the rule no longer rests on review alone: the type checker makes every link decide, though only `navigation.test.tsx` checks that an instant target really draws with the shared props. The rule lives in `.ai/rules/pages.md`.
+Links go through `AppLink` (`resources/js/components/app-link.tsx`), never Inertia's `Link`, and the lint gate rejects a direct import. `AppLink` prefetches by default, on hover, or on mount on a screen with no hover. It requires `instant` on every GET link: the target's page component for a panel page or an empty form, or `false` for a record or a filled form. A link that sends something takes no `instant` and never prefetches. Nav items, breadcrumbs, `PagePrimaryAction` and `PageHeader`'s back link carry the same `instant`, in place of the `component` field this record first described. This supersedes the Decision's sentence on navigation items and the Consequences bullet on record links. The record-link half of the rule no longer rests on review alone: the type checker makes every link decide, though only `navigation.test.tsx` checks that an instant target really draws with the shared props. The rule lives in `.ai/rules/pages.md`.
