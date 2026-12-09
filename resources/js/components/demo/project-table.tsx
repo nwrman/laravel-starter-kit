@@ -26,6 +26,7 @@ const columns: DataTableColumnDef<ProjectRow>[] = [
       <AppLink
         href={`/projects/${row.original.id}`}
         instant={false}
+        prefetch="hover"
         className="font-medium hover:underline"
       >
         {row.original.name}
