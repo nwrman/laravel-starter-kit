@@ -10,7 +10,11 @@ import { edit as editSecurity } from '@/routes/security';
 import { edit } from '@/routes/user-profile';
 import type { NavItem } from '@/types';
 
-const sidebarNavItems: NavItem[] = [
+/**
+ * `prefetch: false` for a page behind `password.confirm`: a prefetch there would record it as
+ * the session's intended URL, and a later confirmation would land on it unasked.
+ */
+const sidebarNavItems: (NavItem & { prefetch?: false })[] = [
   {
     title: 'Perfil',
     href: edit(),
@@ -21,6 +25,7 @@ const sidebarNavItems: NavItem[] = [
     title: 'Seguridad',
     href: editSecurity(),
     instant: false,
+    prefetch: false,
     icon: ShieldCheckIcon,
   },
 ];
@@ -46,7 +51,9 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
                 size="sm"
                 variant="ghost"
                 nativeButton={false}
-                render={<AppLink href={item.href} instant={item.instant} />}
+                render={
+                  <AppLink href={item.href} instant={item.instant} prefetch={item.prefetch} />
+                }
                 className={cn('w-full justify-start', {
                   'bg-muted': isCurrentOrParentUrl(item.href),
                 })}
