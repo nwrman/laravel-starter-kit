@@ -29,22 +29,15 @@ export type PageHeaderProps = {
  * vertical middle of a two-line title block. Actions stack below the title on narrow
  * screens instead of being squeezed beside a wrapped description.
  */
-export function PageHeader({
-  title,
-  description,
-  backHref,
-  backInstant,
-  backLabel,
-  badge,
-  actions,
-  className,
-}: PageHeaderProps) {
+export function PageHeader(props: PageHeaderProps) {
+  const { title, description, backLabel, badge, actions, className } = props;
+
   return (
     <div className={cn('space-y-3', className)}>
-      {backHref ? (
+      {props.backHref !== undefined ? (
         <AppLink
-          href={backHref}
-          instant={backInstant ?? false}
+          href={props.backHref}
+          instant={props.backInstant}
           className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft className="size-4" />
