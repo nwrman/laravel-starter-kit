@@ -3,7 +3,11 @@ import TextLink from './text-link';
 
 describe('TextLink', () => {
   it('renders a link with the correct href', () => {
-    render(<TextLink href="/settings">Settings</TextLink>);
+    render(
+      <TextLink href="/settings" instant={false}>
+        Settings
+      </TextLink>,
+    );
 
     const link = screen.getByText('Settings');
     expect(link).toBeInTheDocument();
@@ -11,13 +15,21 @@ describe('TextLink', () => {
   });
 
   it('renders children content', () => {
-    render(<TextLink href="/test">Click me</TextLink>);
+    render(
+      <TextLink href="/test" instant={false}>
+        Click me
+      </TextLink>,
+    );
 
     expect(screen.getByText('Click me')).toBeInTheDocument();
   });
 
   it('applies underline styling classes', () => {
-    render(<TextLink href="/test">Link</TextLink>);
+    render(
+      <TextLink href="/test" instant={false}>
+        Link
+      </TextLink>,
+    );
 
     const link = screen.getByText('Link');
     expect(link.className).toContain('underline');
@@ -25,7 +37,7 @@ describe('TextLink', () => {
 
   it('merges custom className', () => {
     render(
-      <TextLink href="/test" className="font-bold">
+      <TextLink href="/test" instant={false} className="font-bold">
         Bold Link
       </TextLink>,
     );

@@ -22,13 +22,20 @@ describe('PageHeader', () => {
   });
 
   it('renders a labelled back link', () => {
-    render(<PageHeader title="Crear Proyecto" backHref="/projects" backLabel="Proyectos" />);
+    render(
+      <PageHeader
+        title="Crear Proyecto"
+        backHref="/projects"
+        backInstant="projects/index"
+        backLabel="Proyectos"
+      />,
+    );
 
     expect(screen.getByRole('link', { name: /Proyectos/ })).toHaveAttribute('href', '/projects');
   });
 
   it('falls back to a generic back label', () => {
-    render(<PageHeader title="Crear Proyecto" backHref="/projects" />);
+    render(<PageHeader title="Crear Proyecto" backHref="/projects" backInstant="projects/index" />);
 
     expect(screen.getByRole('link', { name: /Volver/ })).toBeInTheDocument();
   });
@@ -55,7 +62,12 @@ describe('PageHeader', () => {
   it('keeps the back link above the title rather than inline with it', () => {
     // Inline, the arrow floats against the vertical middle of a two-line block.
     const { container } = render(
-      <PageHeader title="Crear Proyecto" description="Una descripción." backHref="/projects" />,
+      <PageHeader
+        title="Crear Proyecto"
+        description="Una descripción."
+        backHref="/projects"
+        backInstant="projects/index"
+      />,
     );
 
     const back = screen.getByRole('link');

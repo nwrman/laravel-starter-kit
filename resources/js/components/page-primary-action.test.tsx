@@ -10,7 +10,13 @@ vi.mock('@inertiajs/react', async (importOriginal) => importOriginal());
 
 describe('PagePrimaryAction', () => {
   it('renders the label and links to the href', () => {
-    render(<PagePrimaryAction label="Nuevo Proyecto" href="/projects/create" />);
+    render(
+      <PagePrimaryAction
+        label="Nuevo Proyecto"
+        href="/projects/create"
+        instant="projects/create"
+      />,
+    );
 
     for (const link of screen.getAllByRole('link', { name: /Nuevo Proyecto/ })) {
       expect(link).toHaveAttribute('href', '/projects/create');
@@ -19,14 +25,24 @@ describe('PagePrimaryAction', () => {
 
   it('renders both an inline and a floating instance', () => {
     // One is hidden per breakpoint by CSS, which jsdom cannot evaluate.
-    render(<PagePrimaryAction label="Nuevo Proyecto" href="/projects/create" />);
+    render(
+      <PagePrimaryAction
+        label="Nuevo Proyecto"
+        href="/projects/create"
+        instant="projects/create"
+      />,
+    );
 
     expect(screen.getAllByRole('link', { name: /Nuevo Proyecto/ })).toHaveLength(2);
   });
 
   it('hides the inline action on mobile and the floating one from sm up', () => {
     const { container } = render(
-      <PagePrimaryAction label="Nuevo Proyecto" href="/projects/create" />,
+      <PagePrimaryAction
+        label="Nuevo Proyecto"
+        href="/projects/create"
+        instant="projects/create"
+      />,
     );
 
     expect(container.querySelector('.max-sm\\:hidden')).toBeInTheDocument();
@@ -35,7 +51,11 @@ describe('PagePrimaryAction', () => {
 
   it('keeps the floating action clear of the home indicator', () => {
     const { container } = render(
-      <PagePrimaryAction label="Nuevo Proyecto" href="/projects/create" />,
+      <PagePrimaryAction
+        label="Nuevo Proyecto"
+        href="/projects/create"
+        instant="projects/create"
+      />,
     );
 
     const floating = container.querySelector('.sm\\:hidden');
@@ -46,7 +66,12 @@ describe('PagePrimaryAction', () => {
 
   it('renders an icon when given', () => {
     const { container } = render(
-      <PagePrimaryAction label="Nuevo Proyecto" href="/projects/create" icon={Plus} />,
+      <PagePrimaryAction
+        label="Nuevo Proyecto"
+        href="/projects/create"
+        instant="projects/create"
+        icon={Plus}
+      />,
     );
 
     expect(container.querySelectorAll('svg')).toHaveLength(2);
@@ -61,7 +86,7 @@ describe('PagePrimaryAction', () => {
       <PagePrimaryAction
         label="Nuevo Proyecto"
         href="/projects/create"
-        component="projects/create"
+        instant="projects/create"
       />,
     );
 
@@ -78,7 +103,13 @@ describe('PagePrimaryAction', () => {
     ['floating', 1],
   ])('prefetches the page when the pointer rests on the %s link', async (_where, index) => {
     const prefetch = vi.spyOn(router, 'prefetch').mockImplementation(() => {});
-    render(<PagePrimaryAction label="Nuevo Proyecto" href="/projects/create" />);
+    render(
+      <PagePrimaryAction
+        label="Nuevo Proyecto"
+        href="/projects/create"
+        instant="projects/create"
+      />,
+    );
 
     await userEvent.setup().hover(screen.getAllByRole('link', { name: /Nuevo Proyecto/ })[index]);
 

@@ -29,7 +29,7 @@ describe('DefaultLayout', () => {
     pageProps.auth.user = { name: 'Ada' };
 
     render(
-      <DefaultLayout breadcrumbs={[{ title: 'Inicio', href: '/dashboard' }]}>
+      <DefaultLayout breadcrumbs={[{ title: 'Inicio', href: '/dashboard', instant: 'dashboard' }]}>
         Page body
       </DefaultLayout>,
     );

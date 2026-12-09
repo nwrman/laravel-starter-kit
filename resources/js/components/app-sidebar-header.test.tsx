@@ -19,8 +19,8 @@ describe('AppSidebarHeader', () => {
       <SidebarProvider>
         <AppSidebarHeader
           breadcrumbs={[
-            { title: 'Home', href: '/' },
-            { title: 'Settings', href: '/settings' },
+            { title: 'Home', href: '/', instant: false },
+            { title: 'Settings', href: '/settings', instant: false },
           ]}
         />
       </SidebarProvider>,

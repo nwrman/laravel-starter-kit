@@ -4,6 +4,7 @@ import { LayoutDashboard } from 'lucide-react';
 import { SidebarMenu, SidebarProvider } from '@/components/ui/sidebar';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { setPageUrl } from '@/testing/helpers';
+import type { NavGroup } from '@/types';
 import { NavCollapsible } from './nav-collapsible';
 
 vi.mock('@/hooks/use-mobile', () => ({ useIsMobile: vi.fn(() => false) }));
@@ -12,16 +13,15 @@ afterEach(() => {
   vi.mocked(useIsMobile).mockReturnValue(false);
 });
 
-const group = {
+const group: NavGroup = {
   title: 'Settings',
-  href: '/settings',
   items: [
-    { title: 'Profile', href: '/settings/profile' },
-    { title: 'Security', href: '/settings/security' },
+    { title: 'Profile', href: '/settings/profile', instant: false },
+    { title: 'Security', href: '/settings/security', instant: false },
   ],
 };
 
-const groupWithIcon = {
+const groupWithIcon: NavGroup = {
   ...group,
   icon: LayoutDashboard,
 };
