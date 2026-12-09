@@ -22,6 +22,7 @@ const breadcrumbs: BreadcrumbItem[] = [
   {
     title: 'Inicio',
     href: dashboard(),
+    instant: 'dashboard',
   },
 ];
 

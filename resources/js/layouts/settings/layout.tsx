@@ -1,6 +1,6 @@
-import { Link } from '@inertiajs/react';
 import { ShieldCheckIcon, UserIcon } from 'lucide-react';
 import type { PropsWithChildren } from 'react';
+import { AppLink } from '@/components/app-link';
 import Heading from '@/components/heading';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
@@ -10,15 +10,22 @@ import { edit as editSecurity } from '@/routes/security';
 import { edit } from '@/routes/user-profile';
 import type { NavItem } from '@/types';
 
-const sidebarNavItems: NavItem[] = [
+/**
+ * `prefetch: false` for a page behind `password.confirm`: a prefetch there would record it as
+ * the session's intended URL, and a later confirmation would land on it unasked.
+ */
+const sidebarNavItems: (NavItem & { prefetch?: false })[] = [
   {
     title: 'Perfil',
     href: edit(),
+    instant: false,
     icon: UserIcon,
   },
   {
     title: 'Seguridad',
     href: editSecurity(),
+    instant: false,
+    prefetch: false,
     icon: ShieldCheckIcon,
   },
 ];
@@ -44,7 +51,9 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
                 size="sm"
                 variant="ghost"
                 nativeButton={false}
-                render={<Link href={item.href} prefetch />}
+                render={
+                  <AppLink href={item.href} instant={item.instant} prefetch={item.prefetch} />
+                }
                 className={cn('w-full justify-start', {
                   'bg-muted': isCurrentOrParentUrl(item.href),
                 })}

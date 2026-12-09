@@ -94,7 +94,7 @@ export default function Register() {
 
             <div className="text-center text-sm text-muted-foreground">
               ¿Ya tienes una cuenta?{' '}
-              <TextLink href={login()} tabIndex={6}>
+              <TextLink href={login()} instant={false} tabIndex={6}>
                 Inicia sesión
               </TextLink>
             </div>

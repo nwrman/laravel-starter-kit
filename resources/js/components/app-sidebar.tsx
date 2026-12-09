@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { AppLink } from '@/components/app-link';
 import AppLogo from '@/components/app-logo';
 import { NavCollapsible } from '@/components/nav-collapsible';
 import { NavFooter } from '@/components/nav-footer';
@@ -30,7 +30,7 @@ export function AppSidebar() {
             <SidebarMenuButton
               size="lg"
               className="[&_svg]:size-8 group-data-[collapsible=icon]:[&_svg]:size-8"
-              render={<Link href={homeNav.href} component={homeNav.component} prefetch="mount" />}
+              render={<AppLink href={homeNav.href} instant={homeNav.instant} prefetch="mount" />}
             >
               <AppLogo />
             </SidebarMenuButton>
@@ -47,7 +47,7 @@ export function AppSidebar() {
               ) : (
                 <SidebarMenuItem key={entry.title}>
                   <SidebarMenuButton
-                    render={<Link href={entry.href} component={entry.component} prefetch />}
+                    render={<AppLink href={entry.href} instant={entry.instant} />}
                     isActive={isCurrentUrl(entry.href)}
                     tooltip={{ children: entry.title }}
                   >

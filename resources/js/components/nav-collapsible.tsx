@@ -1,6 +1,6 @@
-import { Link } from '@inertiajs/react';
 import { ChevronRight } from 'lucide-react';
 import { useState } from 'react';
+import { AppLink } from '@/components/app-link';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import {
   DropdownMenu,
@@ -72,10 +72,9 @@ export function NavCollapsible({ group }: { group: NavGroup }) {
                   key={item.title}
                   className="cursor-pointer aria-[current=page]:bg-foreground/10"
                   render={
-                    <Link
+                    <AppLink
                       href={item.href}
-                      component={item.component}
-                      prefetch
+                      instant={item.instant}
                       aria-current={isCurrentUrl(item.href) ? 'page' : undefined}
                     />
                   }
@@ -109,7 +108,7 @@ export function NavCollapsible({ group }: { group: NavGroup }) {
           {group.items.map((item) => (
             <SidebarMenuSubItem key={item.title}>
               <SidebarMenuSubButton
-                render={<Link href={item.href} component={item.component} prefetch />}
+                render={<AppLink href={item.href} instant={item.instant} />}
                 isActive={isCurrentUrl(item.href)}
               >
                 <span>{item.title}</span>

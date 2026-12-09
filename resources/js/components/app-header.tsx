@@ -1,5 +1,6 @@
-import { Link, usePage } from '@inertiajs/react';
+import { usePage } from '@inertiajs/react';
 import { Menu, Search } from 'lucide-react';
+import { AppLink } from '@/components/app-link';
 import AppLogo from '@/components/app-logo';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { Breadcrumbs } from '@/components/breadcrumbs';
@@ -60,16 +61,15 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                   <div className="flex h-full flex-col justify-between text-sm">
                     <div className="flex flex-col space-y-4">
                       {headerNav.map((item) => (
-                        <Link
+                        <AppLink
                           key={item.title}
                           href={item.href}
-                          component={item.component}
-                          prefetch
+                          instant={item.instant}
                           className="flex items-center space-x-2 font-medium"
                         >
                           {item.icon && <item.icon className="h-5 w-5" />}
                           <span>{item.title}</span>
-                        </Link>
+                        </AppLink>
                       ))}
                     </div>
                   </div>
@@ -78,14 +78,14 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
             </Sheet>
           </div>
 
-          <Link
+          <AppLink
             href={homeNav.href}
-            component={homeNav.component}
+            instant={homeNav.instant}
             prefetch="mount"
             className="flex items-center space-x-2"
           >
             <AppLogo />
-          </Link>
+          </AppLink>
 
           {/* Desktop Navigation */}
           <div className="ml-6 hidden h-full items-center space-x-6 lg:flex">
@@ -93,10 +93,9 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
               <NavigationMenuList className="flex h-full items-stretch space-x-2">
                 {headerNav.map((item, index) => (
                   <NavigationMenuItem key={index} className="relative flex h-full items-center">
-                    <Link
+                    <AppLink
                       href={item.href}
-                      component={item.component}
-                      prefetch
+                      instant={item.instant}
                       className={cn(
                         navigationMenuTriggerStyle(),
                         whenCurrentUrl(item.href, activeItemStyles),
@@ -105,7 +104,7 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                     >
                       {item.icon && <item.icon className="mr-2 h-4 w-4" />}
                       {item.title}
-                    </Link>
+                    </AppLink>
                     {isCurrentUrl(item.href) && (
                       <div className="absolute bottom-0 left-0 h-0.5 w-full translate-y-px bg-black"></div>
                     )}

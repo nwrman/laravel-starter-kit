@@ -56,7 +56,9 @@ export default function ForgotPassword({ status }: { status?: string }) {
 
         <div className="space-x-1 text-center text-sm text-muted-foreground">
           <span>O regresa a</span>
-          <TextLink href={login()}>iniciar sesión</TextLink>
+          <TextLink href={login()} instant={false}>
+            iniciar sesión
+          </TextLink>
         </div>
       </div>
     </>

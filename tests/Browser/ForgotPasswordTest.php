@@ -46,6 +46,19 @@ it('has a link back to login', function (): void {
         ->assertNoJavaScriptErrors();
 });
 
+/*
+ * Only a browser sees this: the logo once linked to /, whose Inertia visit a guest gets as a
+ * 401, and the app answers that with its "Sesión expirada" dialog while the URL stays put.
+ */
+it('takes a guest from the logo to the login page', function (): void {
+    $page = visitWithoutAnimations('/forgot-password');
+
+    $page->click('a[href="/login"]:has(svg)')
+        ->assertPathIs('/login')
+        ->assertDontSee('Sesión expirada')
+        ->assertNoJavaScriptErrors();
+});
+
 it('can reset password with a valid token', function (): void {
     $user = User::factory()->create([
         'email' => 'reset@example.com',

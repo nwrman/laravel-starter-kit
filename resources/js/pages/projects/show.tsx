@@ -42,6 +42,7 @@ export default function ProjectShow() {
           title={project.name}
           description={`Líder: ${project.teamLead}`}
           backHref="/projects"
+          backInstant="projects/index"
           backLabel="Proyectos"
           badge={
             <Badge variant={statusVariant[project.status] ?? 'outline'}>{project.status}</Badge>
@@ -119,8 +120,8 @@ export default function ProjectShow() {
 
 ProjectShow.layout = (props: PageProps) => ({
   breadcrumbs: [
-    { title: 'Inicio', href: '/dashboard' },
-    { title: 'Proyectos', href: '/projects' },
-    { title: props.project.name, href: `/projects/${props.project.id}` },
+    { title: 'Inicio', href: '/dashboard', instant: 'dashboard' },
+    { title: 'Proyectos', href: '/projects', instant: 'projects/index' },
+    { title: props.project.name, href: `/projects/${props.project.id}`, instant: false },
   ],
 });

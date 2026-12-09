@@ -1,9 +1,10 @@
-import { Head, Link, router, usePage } from '@inertiajs/react';
+import { Head, router, usePage } from '@inertiajs/react';
 import { CheckCircleIcon } from 'lucide-react';
 import { useRef } from 'react';
 import * as z from 'zod';
 import DeleteUserPhotoController from '@/actions/App/Http/Controllers/DeleteUserPhotoController';
 import { update } from '@/actions/App/Http/Controllers/UserProfileController';
+import { AppLink } from '@/components/app-link';
 import { Button } from '@/components/button';
 import { DeleteUser } from '@/components/delete-user';
 import { TextField } from '@/components/form-fields';
@@ -33,6 +34,7 @@ const breadcrumbs: BreadcrumbItem[] = [
   {
     title: 'Configuración de perfil',
     href: edit(),
+    instant: false,
   },
 ];
 
@@ -135,13 +137,13 @@ export default function Edit({
                 <div>
                   <p className="text-sm text-muted-foreground">
                     Tu correo electrónico no ha sido verificado.{' '}
-                    <Link
+                    <AppLink
                       href={send()}
                       as="button"
                       className="text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current!"
                     >
                       Haz click aquí para reenviar el correo de verificación.
-                    </Link>
+                    </AppLink>
                   </p>
 
                   {status === 'verification-link-sent' && (

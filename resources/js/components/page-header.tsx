@@ -1,20 +1,26 @@
-import { Link } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { AppLink, type PageLinkProps } from '@/components/app-link';
 import { cn } from '@/lib/utils';
 
 export type PageHeaderProps = {
   title: string;
   description?: string;
-  /** Renders a labelled back link on its own row above the title. */
-  backHref?: string;
   backLabel?: string;
   /** Rendered beside the title — a status badge, a count, etc. */
   badge?: ReactNode;
   /** Primary page actions. Full-width below the title on mobile, right-aligned above it. */
   actions?: ReactNode;
   className?: string;
-};
+} & (
+  | { backHref?: never; backInstant?: never }
+  | {
+      /** Renders a labelled back link on its own row above the title. */
+      backHref: PageLinkProps['href'];
+      /** Whether the back link is an instant visit: see AppLink's `instant`. */
+      backInstant: PageLinkProps['instant'];
+    }
+);
 
 /**
  * The standard page header: back link, title, description and actions.
@@ -23,25 +29,20 @@ export type PageHeaderProps = {
  * vertical middle of a two-line title block. Actions stack below the title on narrow
  * screens instead of being squeezed beside a wrapped description.
  */
-export function PageHeader({
-  title,
-  description,
-  backHref,
-  backLabel,
-  badge,
-  actions,
-  className,
-}: PageHeaderProps) {
+export function PageHeader(props: PageHeaderProps) {
+  const { title, description, backLabel, badge, actions, className } = props;
+
   return (
     <div className={cn('space-y-3', className)}>
-      {backHref ? (
-        <Link
-          href={backHref}
+      {props.backHref !== undefined ? (
+        <AppLink
+          href={props.backHref}
+          instant={props.backInstant}
           className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft className="size-4" />
           {backLabel ?? 'Volver'}
-        </Link>
+        </AppLink>
       ) : null}
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

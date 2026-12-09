@@ -1,16 +1,13 @@
-import { type InertiaLinkProps, Link } from '@inertiajs/react';
 import type { LucideIcon } from 'lucide-react';
+import { AppLink, type PageLinkProps } from '@/components/app-link';
 import { Button } from '@/components/button';
 import { cn } from '@/lib/utils';
 
 export type PagePrimaryActionProps = {
   label: string;
-  href: NonNullable<InertiaLinkProps['href']>;
-  /**
-   * The page the link renders, for an instant visit. Set it only when that page draws
-   * with the shared props alone: an empty form or a panel page (docs/adr/0019).
-   */
-  component?: string;
+  href: PageLinkProps['href'];
+  /** Whether the link is an instant visit: see AppLink's `instant`. */
+  instant: PageLinkProps['instant'];
   icon?: LucideIcon;
   className?: string;
 };
@@ -29,7 +26,7 @@ export type PagePrimaryActionProps = {
 export function PagePrimaryAction({
   label,
   href,
-  component,
+  instant,
   icon: Icon,
   className,
 }: PagePrimaryActionProps) {
@@ -43,15 +40,15 @@ export function PagePrimaryAction({
   return (
     <>
       {/* Desktop: sits in the header's action slot. */}
-      <Link href={href} component={component} prefetch className={cn('max-sm:hidden', className)}>
+      <AppLink href={href} instant={instant} className={cn('max-sm:hidden', className)}>
         <Button className="w-full">{content}</Button>
-      </Link>
+      </AppLink>
 
       {/* Mobile: floats bottom-right. */}
       <div className="fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 sm:hidden">
-        <Link href={href} component={component} prefetch>
+        <AppLink href={href} instant={instant}>
           <Button className="rounded-full shadow-lg">{content}</Button>
-        </Link>
+        </AppLink>
       </div>
     </>
   );

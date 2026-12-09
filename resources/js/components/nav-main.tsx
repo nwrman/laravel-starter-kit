@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { AppLink } from '@/components/app-link';
 import {
   SidebarGroup,
   SidebarMenu,
@@ -17,7 +17,7 @@ export function NavMain({ items }: { items: NavItem[] }) {
         {items.map((item) => (
           <SidebarMenuItem key={item.title}>
             <SidebarMenuButton
-              render={<Link href={item.href} component={item.component} prefetch />}
+              render={<AppLink href={item.href} instant={item.instant} />}
               isActive={isCurrentUrl(item.href)}
               tooltip={{ children: item.title }}
             >

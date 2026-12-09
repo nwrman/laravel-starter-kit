@@ -44,7 +44,9 @@ const navItems: NavItem[] = [
   ...sidebarNav.flatMap((entry) => (isNavGroup(entry) ? entry.items : [entry])),
   ...headerNav,
 ];
-const instantItems = navItems.filter((item) => item.component !== undefined);
+const instantItems = navItems.flatMap((item) =>
+  item.instant === false ? [] : [[item.title, item.instant] as const],
+);
 
 const pageModule = (component: string) =>
   pages[`../pages/${component}.tsx`] as unknown as
@@ -53,17 +55,14 @@ const pageModule = (component: string) =>
 
 describe('instant nav items', () => {
   it('cover every nav item, so none is left as a plain visit', () => {
-    expect(navItems.filter((item) => item.component === undefined)).toEqual([]);
+    expect(navItems.filter((item) => item.instant === false)).toEqual([]);
   });
 
-  it.each(instantItems.map((item) => [item.title, item.component!]))(
-    '%s names a page the app resolves (%s)',
-    (_title, component) => {
-      expect(pageModule(component)).toBeTypeOf('function');
-    },
-  );
+  it.each(instantItems)('%s names a page the app resolves (%s)', (_title, component) => {
+    expect(pageModule(component)).toBeTypeOf('function');
+  });
 
-  it.each(instantItems.map((item) => [item.title, item.component!]))(
+  it.each(instantItems)(
     '%s draws its page with only the shared props (%s)',
     async (_title, component) => {
       vi.spyOn(console, 'error').mockImplementation(() => {});

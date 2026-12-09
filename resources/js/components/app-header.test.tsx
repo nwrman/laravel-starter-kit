@@ -21,7 +21,9 @@ describe('AppHeader', () => {
   });
 
   it('does not render breadcrumbs when only one item', () => {
-    const { container } = render(<AppHeader breadcrumbs={[{ title: 'Home', href: '/' }]} />);
+    const { container } = render(
+      <AppHeader breadcrumbs={[{ title: 'Home', href: '/', instant: false }]} />,
+    );
 
     // Breadcrumb bar only renders when > 1 item
     const breadcrumbBars = container.querySelectorAll('.border-sidebar-border\\/70');
@@ -32,8 +34,8 @@ describe('AppHeader', () => {
     render(
       <AppHeader
         breadcrumbs={[
-          { title: 'Home', href: '/' },
-          { title: 'Settings', href: '/settings' },
+          { title: 'Home', href: '/', instant: false },
+          { title: 'Settings', href: '/settings', instant: false },
         ]}
       />,
     );

@@ -1,11 +1,12 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import type { BreadcrumbItem } from '@/types';
 import { Breadcrumbs } from './breadcrumbs';
 
-const deepTrail = [
-  { title: 'Inicio', href: '/' },
-  { title: 'Proyectos', href: '/projects' },
-  { title: 'Crear Proyecto', href: '/projects/create' },
+const deepTrail: BreadcrumbItem[] = [
+  { title: 'Inicio', href: '/', instant: false },
+  { title: 'Proyectos', href: '/projects', instant: false },
+  { title: 'Crear Proyecto', href: '/projects/create', instant: false },
 ];
 
 /** Both trails render at once; CSS picks one per breakpoint, which jsdom can't do. */
@@ -22,7 +23,9 @@ describe('Breadcrumbs', () => {
   });
 
   it('renders a single item as the current page', () => {
-    const { container } = render(<Breadcrumbs breadcrumbs={[{ title: 'Home', href: '/' }]} />);
+    const { container } = render(
+      <Breadcrumbs breadcrumbs={[{ title: 'Home', href: '/', instant: false }]} />,
+    );
 
     expect(desktopTrail(container).getByText('Home')).toHaveAttribute('aria-current', 'page');
     expect(mobileTrail(container).getByText('Home')).toHaveAttribute('aria-current', 'page');

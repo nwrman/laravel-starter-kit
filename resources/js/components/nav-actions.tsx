@@ -1,5 +1,5 @@
-import { Link } from '@inertiajs/react';
 import { Bell, FolderOpen, Plus, Users } from 'lucide-react';
+import { AppLink } from '@/components/app-link';
 import { Button } from '@/components/button';
 import {
   DropdownMenu,
@@ -12,8 +12,13 @@ import {
 } from '@/components/ui/dropdown-menu';
 
 const quickCreateItems = [
-  { label: 'Nuevo Proyecto', href: '/projects/create', icon: FolderOpen },
-  { label: 'Nuevo Miembro', href: '/team', icon: Users },
+  {
+    label: 'Nuevo Proyecto',
+    href: '/projects/create',
+    instant: 'projects/create',
+    icon: FolderOpen,
+  },
+  { label: 'Nuevo Miembro', href: '/team', instant: 'team/index', icon: Users },
 ];
 
 export function NavActions() {
@@ -41,7 +46,10 @@ export function NavActions() {
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           {quickCreateItems.map((item) => (
-            <DropdownMenuItem key={item.label} render={<Link href={item.href} />}>
+            <DropdownMenuItem
+              key={item.label}
+              render={<AppLink href={item.href} instant={item.instant} />}
+            >
               <item.icon className="size-4" />
               {item.label}
             </DropdownMenuItem>

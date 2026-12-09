@@ -7,7 +7,7 @@ describe('NavMain', () => {
   it('renders nav items with titles', () => {
     render(
       <SidebarProvider>
-        <NavMain items={[{ title: 'Dashboard', href: '/' }]} />
+        <NavMain items={[{ title: 'Dashboard', href: '/', instant: false }]} />
       </SidebarProvider>,
     );
 
@@ -29,8 +29,8 @@ describe('NavMain', () => {
       <SidebarProvider>
         <NavMain
           items={[
-            { title: 'Home', href: '/' },
-            { title: 'Settings', href: '/settings' },
+            { title: 'Home', href: '/', instant: false },
+            { title: 'Settings', href: '/settings', instant: false },
           ]}
         />
       </SidebarProvider>,
@@ -43,7 +43,7 @@ describe('NavMain', () => {
   it('renders an icon when provided', () => {
     const { container } = render(
       <SidebarProvider>
-        <NavMain items={[{ title: 'Home', href: '/', icon: Home }]} />
+        <NavMain items={[{ title: 'Home', href: '/', instant: false, icon: Home }]} />
       </SidebarProvider>,
     );
 
@@ -53,7 +53,7 @@ describe('NavMain', () => {
   it('renders no icon when not provided', () => {
     const { container } = render(
       <SidebarProvider>
-        <NavMain items={[{ title: 'Home', href: '/' }]} />
+        <NavMain items={[{ title: 'Home', href: '/', instant: false }]} />
       </SidebarProvider>,
     );
 
