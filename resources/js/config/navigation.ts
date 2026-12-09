@@ -4,7 +4,7 @@ import { create as projectCreate, index as projectIndex } from '@/routes/project
 import { index as teamIndex } from '@/routes/team';
 import type { NavGroup, NavItem, SidebarNavEntry } from '@/types';
 
-// Every item names the page its route renders, so <Link> swaps to it before the server
+// Every item names the page its route renders, so AppLink swaps to it before the server
 // answers (an instant visit), and keeps `prefetch`. Only a page that draws with the shared
 // props alone may be named here (docs/adr/0019); navigation.test.ts renders each one so.
 
@@ -12,7 +12,7 @@ import type { NavGroup, NavItem, SidebarNavEntry } from '@/types';
 export const homeNav: NavItem = {
   title: 'Inicio',
   href: dashboard(),
-  component: 'dashboard',
+  instant: 'dashboard',
   icon: LayoutGrid,
 };
 
@@ -22,14 +22,14 @@ export const sidebarNav: SidebarNavEntry[] = [
     title: 'Proyectos',
     icon: FolderOpen,
     items: [
-      { title: 'Todos los Proyectos', href: projectIndex(), component: 'projects/index' },
-      { title: 'Crear Proyecto', href: projectCreate(), component: 'projects/create' },
+      { title: 'Todos los Proyectos', href: projectIndex(), instant: 'projects/index' },
+      { title: 'Crear Proyecto', href: projectCreate(), instant: 'projects/create' },
     ],
   },
   {
     title: 'Equipo',
     href: teamIndex(),
-    component: 'team/index',
+    instant: 'team/index',
     icon: Users,
   },
 ];

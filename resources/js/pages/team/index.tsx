@@ -8,8 +8,8 @@ import type { BreadcrumbItem } from '@/types';
 import type { DepartmentDistribution, KpiValue, TeamMember } from '@/types/demo';
 
 const breadcrumbs: BreadcrumbItem[] = [
-  { title: 'Inicio', href: '/dashboard' },
-  { title: 'Equipo', href: '/team' },
+  { title: 'Inicio', href: '/dashboard', instant: 'dashboard' },
+  { title: 'Equipo', href: '/team', instant: 'team/index' },
 ];
 
 // Panel page (docs/adr/0019): the cards, table and chart render their frames at once, and

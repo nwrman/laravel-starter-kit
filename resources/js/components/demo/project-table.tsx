@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { AppLink } from '@/components/app-link';
 import { DataTable } from '@/components/data-table/data-table';
 import { DataTableColumnHeader } from '@/components/data-table/data-table-column-header';
 import { DataTablePagination } from '@/components/data-table/data-table-pagination';
@@ -23,9 +23,13 @@ const columns: DataTableColumnDef<ProjectRow>[] = [
     accessorKey: 'name',
     header: ({ column }) => <DataTableColumnHeader column={column} title="Proyecto" />,
     cell: ({ row }) => (
-      <Link href={`/projects/${row.original.id}`} className="font-medium hover:underline" prefetch>
+      <AppLink
+        href={`/projects/${row.original.id}`}
+        instant={false}
+        className="font-medium hover:underline"
+      >
         {row.original.name}
-      </Link>
+      </AppLink>
     ),
   },
   {

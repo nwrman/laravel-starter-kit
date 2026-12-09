@@ -1,5 +1,5 @@
-import { Link } from '@inertiajs/react';
 import { Fragment } from 'react';
+import { AppLink } from '@/components/app-link';
 import {
   Breadcrumb,
   BreadcrumbEllipsis,
@@ -34,7 +34,9 @@ function FullTrail({ breadcrumbs }: { breadcrumbs: BreadcrumbItemType[] }) {
               {isLast ? (
                 <BreadcrumbPage className="truncate">{item.title}</BreadcrumbPage>
               ) : (
-                <BreadcrumbLink render={<Link href={item.href} />}>{item.title}</BreadcrumbLink>
+                <BreadcrumbLink render={<AppLink href={item.href} instant={item.instant} />}>
+                  {item.title}
+                </BreadcrumbLink>
               )}
             </BreadcrumbItem>
             {!isLast && <BreadcrumbSeparator className="shrink-0" />}
@@ -60,7 +62,9 @@ function CollapsedTrail({ breadcrumbs }: { breadcrumbs: BreadcrumbItemType[] }) 
       {breadcrumbs.length > 1 ? (
         <>
           <BreadcrumbItem className="shrink-0">
-            <BreadcrumbLink render={<Link href={first.href} />}>{first.title}</BreadcrumbLink>
+            <BreadcrumbLink render={<AppLink href={first.href} instant={first.instant} />}>
+              {first.title}
+            </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator className="shrink-0" />
           {middle.length > 0 ? (
@@ -75,7 +79,10 @@ function CollapsedTrail({ breadcrumbs }: { breadcrumbs: BreadcrumbItemType[] }) 
                   <DropdownMenuContent align="start">
                     <DropdownMenuGroup>
                       {middle.map((item) => (
-                        <DropdownMenuItem key={item.title} render={<Link href={item.href} />}>
+                        <DropdownMenuItem
+                          key={item.title}
+                          render={<AppLink href={item.href} instant={item.instant} />}
+                        >
                           {item.title}
                         </DropdownMenuItem>
                       ))}

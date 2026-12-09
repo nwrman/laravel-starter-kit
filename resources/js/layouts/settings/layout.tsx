@@ -1,6 +1,6 @@
-import { Link } from '@inertiajs/react';
 import { ShieldCheckIcon, UserIcon } from 'lucide-react';
 import type { PropsWithChildren } from 'react';
+import { AppLink } from '@/components/app-link';
 import Heading from '@/components/heading';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
@@ -14,11 +14,13 @@ const sidebarNavItems: NavItem[] = [
   {
     title: 'Perfil',
     href: edit(),
+    instant: false,
     icon: UserIcon,
   },
   {
     title: 'Seguridad',
     href: editSecurity(),
+    instant: false,
     icon: ShieldCheckIcon,
   },
 ];
@@ -44,7 +46,7 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
                 size="sm"
                 variant="ghost"
                 nativeButton={false}
-                render={<Link href={item.href} prefetch />}
+                render={<AppLink href={item.href} instant={item.instant} />}
                 className={cn('w-full justify-start', {
                   'bg-muted': isCurrentOrParentUrl(item.href),
                 })}

@@ -8,8 +8,8 @@ import type { BreadcrumbItem } from '@/types';
 import type { ProjectMonthly, ProjectRow, KpiValue } from '@/types/demo';
 
 const breadcrumbs: BreadcrumbItem[] = [
-  { title: 'Inicio', href: '/dashboard' },
-  { title: 'Proyectos', href: '/projects' },
+  { title: 'Inicio', href: '/dashboard', instant: 'dashboard' },
+  { title: 'Proyectos', href: '/projects', instant: 'projects/index' },
 ];
 
 // Panel page (docs/adr/0019): the cards, table and chart render their frames at once, and
@@ -48,7 +48,7 @@ export default function ProjectsIndex() {
             <PagePrimaryAction
               label="Nuevo Proyecto"
               href={create()}
-              component="projects/create"
+              instant="projects/create"
               icon={Plus}
             />
           }

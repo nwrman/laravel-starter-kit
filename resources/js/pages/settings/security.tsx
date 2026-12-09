@@ -47,6 +47,7 @@ const breadcrumbs: BreadcrumbItem[] = [
   {
     title: 'Seguridad',
     href: edit().url,
+    instant: false,
   },
 ];
 

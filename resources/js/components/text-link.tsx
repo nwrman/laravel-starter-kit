@@ -1,12 +1,9 @@
-import { Link } from '@inertiajs/react';
-import type { ComponentProps } from 'react';
+import { AppLink, type AppLinkProps } from '@/components/app-link';
 import { cn } from '@/lib/utils';
 
-type Props = ComponentProps<typeof Link>;
-
-export default function TextLink({ className = '', children, ...props }: Props) {
+export default function TextLink({ className = '', children, ...props }: AppLinkProps) {
   return (
-    <Link
+    <AppLink
       className={cn(
         'text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current!',
         className,
@@ -14,6 +11,6 @@ export default function TextLink({ className = '', children, ...props }: Props) 
       {...props}
     >
       {children}
-    </Link>
+    </AppLink>
   );
 }

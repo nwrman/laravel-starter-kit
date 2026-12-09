@@ -56,7 +56,12 @@ export default function Login({ status, canResetPassword, canRegister = true }: 
                 <div className="flex items-center">
                   <Label htmlFor="password">Contraseña</Label>
                   {canResetPassword && (
-                    <TextLink href={request()} className="ml-auto text-sm" tabIndex={5}>
+                    <TextLink
+                      href={request()}
+                      instant="auth/forgot-password"
+                      className="ml-auto text-sm"
+                      tabIndex={5}
+                    >
                       ¿Olvidaste tu contraseña?
                     </TextLink>
                   )}
@@ -94,7 +99,7 @@ export default function Login({ status, canResetPassword, canRegister = true }: 
             {canRegister && (
               <div className="text-center text-sm text-muted-foreground">
                 ¿No tienes una cuenta?{' '}
-                <TextLink href="/register" tabIndex={6}>
+                <TextLink href="/register" instant="auth/register" tabIndex={6}>
                   Regístrate
                 </TextLink>
               </div>

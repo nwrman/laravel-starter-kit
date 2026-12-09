@@ -1,4 +1,5 @@
-import { Form, Head, Link } from '@inertiajs/react';
+import { Form, Head } from '@inertiajs/react';
+import { AppLink } from '@/components/app-link';
 import { Button } from '@/components/button';
 import InputError from '@/components/input-error';
 import { PageHeader } from '@/components/page-header';
@@ -15,9 +16,9 @@ import { Textarea } from '@/components/ui/textarea';
 import type { BreadcrumbItem } from '@/types';
 
 const breadcrumbs: BreadcrumbItem[] = [
-  { title: 'Inicio', href: '/dashboard' },
-  { title: 'Proyectos', href: '/projects' },
-  { title: 'Crear Proyecto', href: '/projects/create' },
+  { title: 'Inicio', href: '/dashboard', instant: 'dashboard' },
+  { title: 'Proyectos', href: '/projects', instant: 'projects/index' },
+  { title: 'Crear Proyecto', href: '/projects/create', instant: 'projects/create' },
 ];
 
 export default function ProjectCreate() {
@@ -29,6 +30,7 @@ export default function ProjectCreate() {
           title="Crear Proyecto"
           description="Completa los datos para crear un nuevo proyecto."
           backHref="/projects"
+          backInstant="projects/index"
           backLabel="Proyectos"
         />
 
@@ -116,11 +118,11 @@ export default function ProjectCreate() {
                 </div>
 
                 <div className="flex justify-end gap-3">
-                  <Link href="/projects">
+                  <AppLink href="/projects" instant="projects/index">
                     <Button variant="outline" type="button">
                       Cancelar
                     </Button>
-                  </Link>
+                  </AppLink>
                   <Button type="submit" processing={processing}>
                     Crear Proyecto
                   </Button>

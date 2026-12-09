@@ -1,20 +1,26 @@
-import { Link } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { AppLink, type PageLinkProps } from '@/components/app-link';
 import { cn } from '@/lib/utils';
 
 export type PageHeaderProps = {
   title: string;
   description?: string;
-  /** Renders a labelled back link on its own row above the title. */
-  backHref?: string;
   backLabel?: string;
   /** Rendered beside the title — a status badge, a count, etc. */
   badge?: ReactNode;
   /** Primary page actions. Full-width below the title on mobile, right-aligned above it. */
   actions?: ReactNode;
   className?: string;
-};
+} & (
+  | { backHref?: never; backInstant?: never }
+  | {
+      /** Renders a labelled back link on its own row above the title. */
+      backHref: PageLinkProps['href'];
+      /** Whether the back link is an instant visit: see AppLink's `instant`. */
+      backInstant: PageLinkProps['instant'];
+    }
+);
 
 /**
  * The standard page header: back link, title, description and actions.
@@ -27,6 +33,7 @@ export function PageHeader({
   title,
   description,
   backHref,
+  backInstant,
   backLabel,
   badge,
   actions,
@@ -35,13 +42,14 @@ export function PageHeader({
   return (
     <div className={cn('space-y-3', className)}>
       {backHref ? (
-        <Link
+        <AppLink
           href={backHref}
+          instant={backInstant ?? false}
           className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft className="size-4" />
           {backLabel ?? 'Volver'}
-        </Link>
+        </AppLink>
       ) : null}
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

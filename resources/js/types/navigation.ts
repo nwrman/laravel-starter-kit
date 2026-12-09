@@ -1,17 +1,20 @@
-import type { InertiaLinkProps } from '@inertiajs/react';
 import type { LucideIcon } from 'lucide-react';
+import type { PageLinkProps } from '@/components/app-link';
 
 export type BreadcrumbItem = {
   title: string;
-  href: NonNullable<InertiaLinkProps['href']>;
+  href: PageLinkProps['href'];
+  /** Whether the crumb's link is an instant visit: see AppLink's `instant`. */
+  instant: PageLinkProps['instant'];
 };
 
 export type NavItem = {
   title: string;
-  href: NonNullable<InertiaLinkProps['href']>;
+  href: PageLinkProps['href'];
   icon?: LucideIcon | null;
   isActive?: boolean;
-  component?: string;
+  /** Whether the item's link is an instant visit: see AppLink's `instant`. */
+  instant: PageLinkProps['instant'];
 };
 
 export type NavGroup = {
