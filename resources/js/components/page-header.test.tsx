@@ -1,6 +1,12 @@
+import { router } from '@inertiajs/react';
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { Badge } from '@/components/ui/badge';
 import { PageHeader } from './page-header';
+
+// The real Link, not the suite's plain-<a> stand-in: one test is about what the back link
+// does on a click (an instant visit).
+vi.mock('@inertiajs/react', async (importOriginal) => importOriginal());
 
 describe('PageHeader', () => {
   it('renders the title', () => {
@@ -39,6 +45,23 @@ describe('PageHeader', () => {
 
     expect(screen.getByRole('link', { name: /Volver/ })).toBeInTheDocument();
   });
+
+  it.each([
+    ['names a page: an instant visit to it', 'projects/index', 'projects/index'],
+    ['is false: a plain visit', false, null],
+  ] as const)(
+    'visits from the back link; when backInstant %s',
+    async (_case, backInstant, component) => {
+      const visit = vi.spyOn(router, 'visit').mockImplementation(() => {});
+      render(<PageHeader title="Crear Proyecto" backHref="/projects" backInstant={backInstant} />);
+
+      await userEvent.setup().click(screen.getByRole('link', { name: /Volver/ }));
+
+      expect(visit).toHaveBeenCalledTimes(1);
+      expect(visit.mock.calls[0][0]).toBe('/projects');
+      expect(visit.mock.calls[0][1]).toMatchObject({ component });
+    },
+  );
 
   it('omits the back link when no href is given', () => {
     render(<PageHeader title="Proyectos" />);
