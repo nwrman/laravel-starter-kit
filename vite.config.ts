@@ -48,11 +48,30 @@ export default defineConfig({
       ],
       'react/rules-of-hooks': 'error',
       'react/exhaustive-deps': 'warn',
+      // Every link goes through AppLink, so it prefetches and decides `instant` (.ai/rules/pages.md).
+      'eslint/no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@inertiajs/react',
+              importNames: ['Link'],
+              message: 'Use AppLink from @/components/app-link',
+            },
+          ],
+        },
+      ],
     },
     env: {
       builtin: true,
     },
     overrides: [
+      {
+        files: ['resources/js/components/app-link.tsx'],
+        rules: {
+          'eslint/no-restricted-imports': 'off',
+        },
+      },
       {
         files: ['**/*.test.ts', '**/*.test.tsx'],
         plugins: ['vitest'],
