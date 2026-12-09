@@ -1,7 +1,8 @@
 import { router } from '@inertiajs/react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ReactElement } from 'react';
+import { hoverThenControl, prefetchedUrls, spyOnPrefetch } from '@/testing/prefetch';
 import { AppLink } from './app-link';
 
 // The real Link, not the suite's plain-<a> stand-in: these tests are about what the link
@@ -22,17 +23,12 @@ function pointerCanHover(canHover: boolean) {
 }
 
 /**
- * Renders `subject` beside a control link that prefetches both on mount and on hover, hovers
- * the subject and then the control, and waits for the control's hover prefetch. Inertia
- * schedules both hover prefetches with the same delay, and both mount prefetches with the
- * same zero timeout, so by then any prefetch the subject was going to send has been sent.
- * The control's hover is a bare `mouseover`, not `user.hover`: moving the pointer would
- * leave the subject, and Inertia cancels a pending hover prefetch on leave.
- * Returns every URL prefetched, in order.
+ * Renders `subject` beside a control link that prefetches on mount and on hover, waits for the
+ * control's mount prefetch (by then the subject's would have gone out too: both use a zero
+ * timeout), hovers the subject and then the control, and returns every URL prefetched.
  */
 async function prefetchesAfterHovering(subject: ReactElement, subjectName: RegExp) {
-  const prefetch = vi.spyOn(router, 'prefetch').mockImplementation(() => {});
-  const user = userEvent.setup();
+  const prefetch = spyOnPrefetch();
   render(
     <>
       {subject}
@@ -43,13 +39,15 @@ async function prefetchesAfterHovering(subject: ReactElement, subjectName: RegEx
   );
 
   await vi.waitFor(() => expect(prefetch).toHaveBeenCalled());
-  await user.hover(screen.getByText(subjectName));
-  fireEvent.mouseOver(screen.getByRole('link', { name: 'Control' }));
-  await vi.waitFor(() =>
-    expect(prefetch.mock.calls.filter(([url]) => url === '/control')).toHaveLength(2),
+  await hoverThenControl(
+    userEvent.setup(),
+    prefetch,
+    screen.getByText(subjectName),
+    screen.getByRole('link', { name: 'Control' }) as HTMLAnchorElement,
+    2,
   );
 
-  return prefetch.mock.calls.map(([url]) => url);
+  return prefetchedUrls(prefetch);
 }
 
 describe('AppLink', () => {
@@ -83,7 +81,7 @@ describe('AppLink', () => {
     beforeEach(() => pointerCanHover(false));
 
     it('prefetches its page as soon as it mounts', async () => {
-      const prefetch = vi.spyOn(router, 'prefetch').mockImplementation(() => {});
+      const prefetch = spyOnPrefetch();
       render(
         <AppLink href={{ url: '/team', method: 'get' }} instant="team/index">
           Equipo
@@ -95,7 +93,7 @@ describe('AppLink', () => {
     });
 
     it('does not prefetch on mount when told to wait for a hover, as a list row does', async () => {
-      const prefetch = vi.spyOn(router, 'prefetch').mockImplementation(() => {});
+      const prefetch = spyOnPrefetch();
       render(
         <>
           <AppLink href="/projects/1" instant={false} prefetch="hover">
@@ -108,7 +106,7 @@ describe('AppLink', () => {
       );
 
       await vi.waitFor(() => expect(prefetch).toHaveBeenCalled());
-      expect(prefetch.mock.calls.map(([url]) => url)).toEqual(['/control']);
+      expect(prefetchedUrls(prefetch)).toEqual(['/control']);
     });
   });
 

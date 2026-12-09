@@ -1,6 +1,6 @@
-import { router } from '@inertiajs/react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { hoverThenControl, prefetchedUrls, spyOnPrefetch } from '@/testing/prefetch';
 import SettingsLayout from './layout';
 
 // The real Link, not the suite's plain-<a> stand-in: the test is about which links prefetch.
@@ -10,17 +10,18 @@ vi.mock('@inertiajs/react', async (importOriginal) => ({
 }));
 
 describe('SettingsLayout', () => {
-  it('prefetches Perfil on hover but never Seguridad, which sits behind password.confirm', async () => {
-    const prefetch = vi.spyOn(router, 'prefetch').mockImplementation(() => {});
+  it('never prefetches Seguridad, which sits behind password.confirm', async () => {
+    const prefetch = spyOnPrefetch();
     render(<SettingsLayout>Contenido</SettingsLayout>);
 
-    await userEvent.setup().hover(screen.getByRole('button', { name: 'Seguridad' }));
-    // Perfil is the control: Inertia gives both hovers the same delay, so once Perfil's
-    // prefetch has gone out, Seguridad's would have too. A bare mouseover keeps the pointer
-    // on Seguridad, since leaving a link cancels its pending prefetch.
-    fireEvent.mouseOver(screen.getByRole('button', { name: 'Perfil' }));
-    await vi.waitFor(() => expect(prefetch).toHaveBeenCalled());
+    // Perfil is the control: once its hover prefetch is out, Seguridad's would be too.
+    await hoverThenControl(
+      userEvent.setup(),
+      prefetch,
+      screen.getByRole('button', { name: 'Seguridad' }),
+      screen.getByRole('button', { name: 'Perfil' }) as HTMLAnchorElement,
+    );
 
-    expect(prefetch.mock.calls.map(([url]) => url)).toEqual(['/settings/profile']);
+    expect(prefetchedUrls(prefetch)).toEqual(['/settings/profile']);
   });
 });
