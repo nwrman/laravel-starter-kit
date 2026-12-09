@@ -1,5 +1,6 @@
 import { AppLink } from '@/components/app-link';
 import AppLogoIcon from '@/components/app-logo-icon';
+import { login } from '@/routes';
 import type { AuthLayoutProps } from '@/types';
 
 export default function AuthSimpleLayout({ children, title, description }: AuthLayoutProps) {
@@ -9,7 +10,7 @@ export default function AuthSimpleLayout({ children, title, description }: AuthL
         <div className="flex flex-col gap-8">
           <div className="flex flex-col items-center gap-4">
             <AppLink
-              href="/"
+              href={login()}
               instant={false}
               className="flex flex-col items-center gap-2 font-medium"
             >
