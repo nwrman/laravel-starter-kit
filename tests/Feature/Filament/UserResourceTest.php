@@ -73,6 +73,51 @@ it('edits a user name', function (): void {
     expect($target->refresh()->name)->toBe('New Name');
 });
 
+it('stores an email typed with capitals in lowercase, the way Fortify signs in with it', function (): void {
+    $this->actingAs($this->admin);
+
+    Livewire::test(CreateUser::class)
+        ->fillForm([
+            'name' => 'New User',
+            'email' => 'New@Example.com',
+            'password' => 'Temp1234!',
+        ])
+        ->call('create')
+        ->assertHasNoFormErrors();
+
+    expect(User::query()->where('name', 'New User')->sole()->email)->toBe('new@example.com');
+});
+
+it('lowercases an email changed on edit', function (): void {
+    $target = User::factory()->create(['email' => 'old@example.com']);
+
+    $this->actingAs($this->admin);
+
+    Livewire::test(EditUser::class, ['record' => $target->getRouteKey()])
+        ->fillForm(['email' => 'Changed@Example.com'])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    expect($target->refresh()->email)->toBe('changed@example.com');
+});
+
+it('rejects an email that differs from a taken one only in case', function (): void {
+    User::factory()->create(['email' => 'taken@example.com']);
+
+    $this->actingAs($this->admin);
+
+    Livewire::test(CreateUser::class)
+        ->fillForm([
+            'name' => 'New User',
+            'email' => 'Taken@Example.com',
+            'password' => 'Temp1234!',
+        ])
+        ->call('create')
+        ->assertHasFormErrors(['email' => 'unique']);
+
+    expect(User::query()->where('name', 'New User')->exists())->toBeFalse();
+});
+
 it('does not overwrite password when left empty on edit', function (): void {
     $target = User::factory()->create(['password' => 'Original1234!']);
     $originalHash = $target->getAttributes()['password'];

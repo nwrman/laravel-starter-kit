@@ -20,6 +20,25 @@ it('creates an administrator', function (): void {
         ->and(Hash::check('a-long-enough-password', $user->password))->toBeTrue();
 });
 
+it('stores the email in lowercase, so the administrator can sign in with it', function (): void {
+    config()->set('auth.providers.users.driver', 'eloquent');
+
+    $this->artisan('app:create-admin', [
+        '--email' => 'Owner@Example.com',
+        '--password' => 'a-long-enough-password',
+    ])->assertExitCode(0);
+
+    expect(User::query()->sole()->email)->toBe('owner@example.com');
+
+    // Fortify lowercases the email before it looks the user up.
+    $this->post('/login', [
+        'email' => 'Owner@Example.com',
+        'password' => 'a-long-enough-password',
+    ]);
+
+    $this->assertAuthenticated();
+});
+
 it('defaults the name when none is given', function (): void {
     $this->artisan('app:create-admin', [
         '--email' => 'owner@example.com',
@@ -101,6 +120,21 @@ it('promotes and resets an existing user with --force', function (): void {
 
     expect($user->is_admin)->toBeTrue()
         ->and(Hash::check('a-brand-new-password', $user->password))->toBeTrue();
+});
+
+it('finds the existing user whatever the case of --email', function (): void {
+    User::factory()->create([
+        'email' => 'owner@example.com',
+        'is_admin' => false,
+    ]);
+
+    $this->artisan('app:create-admin', [
+        '--email' => 'Owner@Example.com',
+        '--password' => 'a-brand-new-password',
+        '--force' => true,
+    ])->assertExitCode(0);
+
+    expect(User::query()->sole()->is_admin)->toBeTrue();
 });
 
 it('keeps an existing verification timestamp when promoting', function (): void {

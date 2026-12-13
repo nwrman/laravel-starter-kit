@@ -9,6 +9,7 @@ use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 
 /**
  * Creates the first administrator on a deployed environment.
@@ -45,6 +46,11 @@ final class CreateAdminCommand extends Command
 
             return self::FAILURE;
         }
+
+        // Fortify lowercases the email on login and password reset (lowercase_usernames), and
+        // Postgres compares it case-sensitively: stored as typed, Owner@Example.com could
+        // never sign in, and --force would miss an existing owner@example.com.
+        $email = Str::lower($email);
 
         $validator = Validator::make(
             ['email' => $email, 'password' => $password],

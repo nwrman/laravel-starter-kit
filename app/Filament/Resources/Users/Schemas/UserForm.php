@@ -13,6 +13,7 @@ use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Support\Str;
 
 final class UserForm
 {
@@ -29,10 +30,15 @@ final class UserForm
                                 TextInput::make('name')
                                     ->required()
                                     ->maxLength(255),
+                                // Lowercased before the unique check and on save: Fortify
+                                // lowercases the email at login, so a user saved as
+                                // Ana@Example.com could never sign in.
                                 TextInput::make('email')
                                     ->required()
                                     ->email()
                                     ->maxLength(255)
+                                    ->mutateStateForValidationUsing(fn (?string $state): ?string => $state === null ? null : Str::lower($state))
+                                    ->dehydrateStateUsing(fn (string $state): string => Str::lower($state))
                                     ->unique(User::class, 'email', ignoreRecord: true),
                             ]),
                         Tab::make(__('Security'))
